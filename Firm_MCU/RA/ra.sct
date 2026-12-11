@@ -1,0 +1,11 @@
+; The MCU's achievements module (ra.h): one region at RA_ADDR in D2 SRAM2, the header first;
+; code, data and zeroed data together (ra_init() clears the zeroed part: the file holds code
+; and data only), at most RA_FILE_MAX bytes. Its heap follows the zeroed data, up to RA_END.
+
+LR_RA 0x30020000 0x18000 {
+  RA 0x30020000 0x18000 {
+    *(rahead, +First)
+    .ANY (+RO)
+    .ANY (+RW +ZI)
+  }
+}

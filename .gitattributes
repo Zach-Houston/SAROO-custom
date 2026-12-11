@@ -1,0 +1,5 @@
+# Shell scripts run in WSL or Git Bash: keep LF line endings in every checkout
+*.sh text eol=lf
+
+# The SD card's tile art (sd/SAROO/home): binary, never converted
+*.spin binary

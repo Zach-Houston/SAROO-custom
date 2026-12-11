@@ -1,0 +1,11 @@
+; The MCU's video player (ov.h): one region at OV_ADDR, the header first; code, data and zeroed
+; data together (ov_init() clears the zeroed part: the file holds code and data only), at most
+; OV_MAX bytes: up to the CD emulation's info_buf.
+
+LR_OV 0x24078800 0x4580 {
+  OV 0x24078800 0x4580 {
+    *(ovhead, +First)
+    .ANY (+RO)
+    .ANY (+RW +ZI)
+  }
+}

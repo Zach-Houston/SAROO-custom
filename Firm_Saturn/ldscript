@@ -1,0 +1,67 @@
+/*
+ * Sega Saturn USB flash cart ROM linker script
+ * Anders Montonen, 2012
+ *
+ * Based on Bart Trzynadlowski's Custom Sega Saturn Linker Script
+ * Public domain
+ *
+ * SAROO-custom (2026-10-26): the code image is text, rodata, data and the 16 KB stack, up to
+ * 0x26000 where the Makefile appends the CJK font. .bss is not in it: crt0 zeroes it at every
+ * start, so it lives in a free SDRAM gap (0x1FA000-0x200000, after DATA_COPY, before GSTAT_DB;
+ * devdocs/02-memory-map.md). The sections are matched with their -ffunction-sections names,
+ * and --gc-sections drops the unreferenced ones; crt0's .text is kept first (start at 0x02000F00).
+ */
+
+OUTPUT_FORMAT("elf32-sh")
+OUTPUT_FORMAT("binary")
+ENTRY(start)
+SECTIONS
+{
+	. = 0x02000000;
+	__ip_start = .;
+	.text :
+	{
+		KEEP(*(.sysid))
+		KEEP(*crt0.o(.text))
+		*(.text .text.*)
+	}
+	.rodata :
+	{
+		*(.rodata .rodata.*)
+	}
+	.data :
+	{
+		__data_start = .;
+		*(.data .data.*)
+		__data_end = .;
+	}
+	__ip_end = .;
+
+	__ip_len = __ip_end - __ip_start;
+
+	.stack (NOLOAD) :
+	{
+		. = ALIGN(4);
+		__stack_start = .;
+		. = . + 16384;
+		__stack_end = .;
+	}
+	__image_end = .;
+	ASSERT(__image_end <= 0x02025FFC, "code image over 152 KB (0x26000: the CJK font)")
+
+	. = __ip_start + 0x26000-4;
+	.pad_128k :
+	{
+		LONG(0);
+	}
+
+	/* zeroed at every start (crt0.S); in a free SDRAM gap, not in the image */
+	.bss 0x021FA000 (NOLOAD) :
+	{
+		__bss_start = .;
+		*(.bss .bss.* COMMON)
+		. = ALIGN(4);
+		__bss_end = .;
+	}
+	ASSERT(__bss_end <= 0x02200000, ".bss over 0x200000 (GSTAT_DB_ADDR)")
+}

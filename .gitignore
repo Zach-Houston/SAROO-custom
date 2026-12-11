@@ -1,0 +1,10 @@
+/out/
+
+# Build logs and Python caches
+build.log
+__pycache__/
+*.pyc
+
+# Sega's boot/security code from the Saturn SDK: not redistributed here.
+# See Firm_Saturn/sega/README.md for where to get them.
+/Firm_Saturn/sega/*.bin

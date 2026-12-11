@@ -1,0 +1,17 @@
+GNU GENERAL PUBLIC LICENSE
+Version 3, 29 June 2007
+
+Copyright (C) tpunix (SAROO)
+Copyright (C) Zach-Houston (the SAROO-custom changes)
+
+Unless otherwise noted, the original SAROO project files and this fork's changes to them are
+licensed under the GNU General Public License, version 3.0 only (GPL-3.0-only). The complete
+license text is in COPYING, and at:
+
+https://www.gnu.org/licenses/gpl-3.0.txt
+
+Third-party components and generated files that contain their own license or usage terms remain
+subject to those terms; this notice does not replace or relicense them. Among them:
+
+* Firm_MCU/RA/rcheevos and the code taken from it: MIT (Firm_MCU/RA/LICENSE).
+* Firm_Saturn/sysid.S: CC BY-SA 3.0 (Anders Montonen; see the file's header).

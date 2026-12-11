@@ -1,0 +1,10 @@
+
+/Objects/
+/*.uvguix*
+/*.bak
+/*.bin
+/JLinkLog.txt
+/build.log
+# Keil's reference copies of RTE config files, and debugger configs it adds
+/RTE/**/*.base@*
+/RTE/Device/*/*.dbgconf
